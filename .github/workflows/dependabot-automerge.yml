@@ -3,7 +3,10 @@ name: dependabot-automerge
 # Auto-merge Dependabot PRs for minor and patch updates once required checks
 # pass. Major version bumps are left for manual review (they can break things).
 
-on: pull_request_target
+# pull_request (not pull_request_target): GitHub blocks pull_request_target in
+# public repos by default since 2026-12-02. Dependabot PRs still get a write
+# token here via the permissions block below.
+on: pull_request
 
 permissions:
   contents: write
