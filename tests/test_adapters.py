@@ -6,6 +6,8 @@ source changes its markup, re-capture the fixture and update expectations.
 """
 import json
 
+from freezegun import freeze_time
+
 from app.adapters.alrc import ALRCAdapter
 from app.adapters.awdc import AWDCAdapter
 from app.adapters.hillclimb_uk import HillclimbUKAdapter
@@ -144,6 +146,8 @@ def test_pembrey_parses_sportsevent_ld():
 
 # --- rallies.info (JSON feed) --------------------------------------------
 
+# The adapter drops past events, so pin "today" to the fixture capture date.
+@freeze_time("2026-08-29")
 def test_rallies_info_parses_feed():
     from app.adapters.rallies_info import RalliesInfoAdapter
     events = RalliesInfoAdapter().parse(load("rallies_info.json"))
@@ -155,6 +159,7 @@ def test_rallies_info_parses_feed():
     assert not any(e.title.startswith(("1st", "2nd", "3rd")) for e in events)
 
 
+@freeze_time("2026-08-29")
 def test_rallies_info_classifies_disciplines():
     from app.adapters.rallies_info import RalliesInfoAdapter
     from app.models import Discipline
